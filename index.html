@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Água">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <title>Água</title>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div><div class="eyebrow">HOJE</div><h1>Água</h1></div>
+    <button id="settingsBtn" class="icon-btn">⚙︎</button>
+  </header>
+
+  <section class="hero card">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+        <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="50"></circle>
+      </svg>
+      <div class="ring-center"><div id="percent" class="percent">0%</div><div class="small">da meta</div></div>
+    </div>
+    <div>
+      <div class="big-number"><span id="totalMl">0</span> <small>ml</small></div>
+      <div class="subtle">de <span id="goalMl">2000</span> ml</div>
+      <div id="remainingText" class="remaining">Faltam 2 L</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2>Registrar água</h2><button id="customBtn" class="text-btn">Outro valor</button></div>
+    <div class="quick-grid">
+      <button class="quick" data-ml="200"><strong>200</strong><span>ml</span></button>
+      <button class="quick" data-ml="250"><strong>250</strong><span>ml</span></button>
+      <button class="quick" data-ml="300"><strong>300</strong><span>ml</span></button>
+      <button class="quick" data-ml="500"><strong>500</strong><span>ml</span></button>
+      <button class="quick" data-ml="1000"><strong>1</strong><span>litro</span></button>
+      <button class="quick" id="glassBtn"><strong id="glassMl">350</strong><span>meu copo</span></button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Lembretes</h2>
+    <div class="card reminder-card">
+      <div class="reminder-head">
+        <div class="drop">💧</div>
+        <div><strong>A cada <span id="intervalLabel">2 horas</span></strong><div class="subtle"><span id="startLabel">08:00</span> – <span id="endLabel">22:00</span></div></div>
+      </div>
+      <button id="reminderSettingsBtn" class="secondary-btn">Ajustar horários</button>
+      <button id="notifyBtn" class="primary-btn">Ativar notificações</button>
+      <button id="testBtn" class="secondary-btn spaced">Testar notificação</button>
+      <p id="notifyStatus" class="tiny">Sem eventos no Calendário. A base de Web Push está pronta; o envio em segundo plano será conectado a um serviço de push.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2>Histórico de hoje</h2><button id="clearBtn" class="text-btn danger">Limpar</button></div>
+    <div id="history" class="history card"><div class="empty">Nenhum registro ainda.</div></div>
+  </section>
+  <footer>Sem anúncios • Seus dados ficam neste aparelho</footer>
+</main>
+
+<dialog id="customDialog"><form method="dialog" class="dialog-card">
+  <h3>Adicionar água</h3>
+  <label>Quantidade em ml<input id="customMl" type="number" inputmode="numeric" min="1" max="5000" value="400"></label>
+  <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="addCustomBtn" class="primary-btn">Adicionar</button></div>
+</form></dialog>
+
+<dialog id="settingsDialog"><form method="dialog" class="dialog-card">
+  <h3>Configurações</h3>
+  <label>Meta diária (ml)<input id="goalInput" type="number" min="250" max="10000" step="50"></label>
+  <label>Meu copo (ml)<input id="glassInput" type="number" min="50" max="2000" step="10"></label>
+  <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveSettingsBtn" class="primary-btn">Salvar</button></div>
+</form></dialog>
+
+<dialog id="reminderDialog"><form method="dialog" class="dialog-card">
+  <h3>Lembretes</h3>
+  <label>Intervalo<select id="intervalInput">
+    <option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option>
+    <option value="180">3 horas</option><option value="240">4 horas</option>
+  </select></label>
+  <label>Começar às<input id="startInput" type="time"></label>
+  <label>Terminar às<input id="endInput" type="time"></label>
+  <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveReminderBtn" class="primary-btn">Salvar</button></div>
+</form></dialog>
+
+<div id="toast" class="toast"></div>
+<script src="./app.js"></script>
+</body>
+</html>
