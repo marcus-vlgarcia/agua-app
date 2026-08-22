@@ -28,7 +28,7 @@
 <main class="app">
   <header class="topbar">
     <div><div class="eyebrow">HOJE</div><h1>Água</h1></div>
-    <button id="settingsBtn" class="icon-btn">⚙︎</button>
+    <button id="settingsBtn" class="icon-btn" aria-label="Configurações">⚙︎</button>
   </header>
 
   <section class="hero card">
@@ -59,16 +59,33 @@
   </section>
 
   <section class="section">
-    <h2>Lembretes</h2>
+    <div class="section-title-row">
+      <h2>Lembretes</h2>
+      <label class="switch" aria-label="Ativar ou desativar lembretes">
+        <input id="remindersToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
     <div class="card reminder-card">
       <div class="reminder-head">
         <div class="drop">💧</div>
-        <div><strong>A cada <span id="intervalLabel">2 horas</span></strong><div class="subtle"><span id="startLabel">08:00</span> – <span id="endLabel">22:00</span></div></div>
+        <div>
+          <strong>A cada <span id="intervalLabel">2 horas</span></strong>
+          <div class="subtle"><span id="startLabel">08:00</span> – <span id="endLabel">22:00</span></div>
+        </div>
       </div>
-      <button id="reminderSettingsBtn" class="secondary-btn">Ajustar horários</button>
+
+      <div class="next-card">
+        <span class="subtle">Próximo lembrete</span>
+        <strong id="nextReminder">—</strong>
+      </div>
+
+      <button id="reminderSettingsBtn" class="secondary-btn">Alterar horários e intervalo</button>
       <button id="notifyBtn" class="primary-btn">Ativar notificações</button>
-      <button id="testBtn" class="secondary-btn spaced">Testar notificação neste iPhone</button>
-      <p id="notifyStatus" class="tiny">Conectando ao serviço de notificações…</p>
+      <button id="serverTestBtn" class="secondary-btn spaced">Testar envio pelo servidor</button>
+
+      <p id="notifyStatus" class="tiny">Verificando notificações…</p>
+      <p id="serverStatus" class="tiny status-line">Servidor de lembretes ainda não conectado.</p>
     </div>
   </section>
 
@@ -76,7 +93,8 @@
     <div class="section-title-row"><h2>Histórico de hoje</h2><button id="clearBtn" class="text-btn danger">Limpar</button></div>
     <div id="history" class="history card"><div class="empty">Nenhum registro ainda.</div></div>
   </section>
-  <footer>Sem anúncios • Seus dados ficam neste aparelho</footer>
+
+  <footer>Sem anúncios • sem eventos no Calendário</footer>
 </main>
 
 <dialog id="customDialog"><form method="dialog" class="dialog-card">
@@ -89,17 +107,34 @@
   <h3>Configurações</h3>
   <label>Meta diária (ml)<input id="goalInput" type="number" min="250" max="10000" step="50"></label>
   <label>Meu copo (ml)<input id="glassInput" type="number" min="50" max="2000" step="10"></label>
+
+  <div class="tech-section">
+    <div class="tech-title">Servidor de lembretes</div>
+    <p class="tiny">Você só precisa preencher isto uma vez após criar o Cloudflare Worker.</p>
+    <label>Endereço do Worker
+      <input id="backendUrlInput" type="url" inputmode="url" placeholder="https://agua-reminder.seu-subdominio.workers.dev">
+    </label>
+  </div>
+
   <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveSettingsBtn" class="primary-btn">Salvar</button></div>
 </form></dialog>
 
 <dialog id="reminderDialog"><form method="dialog" class="dialog-card">
   <h3>Lembretes</h3>
-  <label>Intervalo<select id="intervalInput">
-    <option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option>
-    <option value="180">3 horas</option><option value="240">4 horas</option>
-  </select></label>
-  <label>Começar às<input id="startInput" type="time"></label>
-  <label>Terminar às<input id="endInput" type="time"></label>
+  <label>Intervalo
+    <select id="intervalInput">
+      <option value="30">30 minutos</option>
+      <option value="45">45 minutos</option>
+      <option value="60">1 hora</option>
+      <option value="90">1h30</option>
+      <option value="120">2 horas</option>
+      <option value="180">3 horas</option>
+      <option value="240">4 horas</option>
+    </select>
+  </label>
+  <label>Primeiro lembrete<input id="startInput" type="time"></label>
+  <label>Último lembrete<input id="endInput" type="time"></label>
+  <p class="tiny">Também funciona atravessando a meia-noite, por exemplo 20:00–02:00.</p>
   <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveReminderBtn" class="primary-btn">Salvar</button></div>
 </form></dialog>
 
