@@ -10,6 +10,19 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
   <title>Água</title>
+
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "da5831af-c9c7-4d27-bebe-b5b045863208",
+        serviceWorkerPath: "agua-app/service-worker.js",
+        serviceWorkerParam: { scope: "/agua-app/" },
+        autoResubscribe: true
+      });
+    });
+  </script>
 </head>
 <body>
 <main class="app">
@@ -54,8 +67,8 @@
       </div>
       <button id="reminderSettingsBtn" class="secondary-btn">Ajustar horários</button>
       <button id="notifyBtn" class="primary-btn">Ativar notificações</button>
-      <button id="testBtn" class="secondary-btn spaced">Testar notificação</button>
-      <p id="notifyStatus" class="tiny">Sem eventos no Calendário. A base de Web Push está pronta; o envio em segundo plano será conectado a um serviço de push.</p>
+      <button id="testBtn" class="secondary-btn spaced">Testar notificação neste iPhone</button>
+      <p id="notifyStatus" class="tiny">Conectando ao serviço de notificações…</p>
     </div>
   </section>
 
