@@ -514,7 +514,11 @@ setInterval(refreshDay,30000);
 
 // Cache the app before push permission is granted, using the same worker as OneSignal.
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./service-worker.js").catch(error=>{
+  const scope=new URL("./",location.href).href;
+  navigator.serviceWorker.getRegistration(scope).then(registration=>{
+    if(registration?.scope===scope) return;
+    return navigator.serviceWorker.register("./service-worker.js",{scope});
+  }).catch(error=>{
     console.warn("Não foi possível preparar o Água para uso offline.",error);
   });
 }
