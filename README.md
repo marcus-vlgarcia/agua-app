@@ -8,7 +8,8 @@ PWA pessoal para registrar o consumo de água e receber lembretes por notificaç
 
 - Registra rapidamente 200, 250, 300, 500 ml, 1 litro, o tamanho do copo ou um valor personalizado.
 - Permite definir a meta diária e acompanha total, porcentagem e o que falta para concluí-la.
-- Mantém o histórico do dia no próprio dispositivo.
+- Mostra o último registro na tela inicial e mantém os dias registrados neste dispositivo.
+- Exibe calendário com metas atingidas, médias de 7 e 30 dias, gráfico semanal, sequência de metas e períodos de maior e menor consumo registrado.
 - Configura lembretes por intervalo, horário inicial e final — inclusive em períodos que atravessam a meia-noite.
 - Pode ser instalado como aplicativo no iPhone e Android.
 - Continua disponível offline para a interface e o registro local básico.
@@ -84,9 +85,11 @@ O suporte a push pode variar de acordo com navegador, versão do sistema e permi
 1. Instale o app e toque em **Ativar notificações**.
 2. Em **Configurações** (ícone de engrenagem), informe a URL HTTPS pública do Cloudflare Worker, por exemplo `https://agua-reminder.exemplo.workers.dev`.
 3. Em **Lembretes**, escolha intervalo, primeiro e último horário e ative a chave de lembretes.
-4. Use **Testar envio pelo servidor** para confirmar a comunicação Worker → OneSignal → dispositivo.
+4. Em **Configurações**, use **Testar envio pelo servidor** e confira se a notificação chegou ao dispositivo.
 
-O endereço do Worker e as preferências permanecem no armazenamento local do navegador. Alterar horários, intervalo ou o estado da chave sincroniza automaticamente a agenda com o Worker.
+O endereço do Worker e as preferências ficam no armazenamento local. Alterar o horário, o intervalo ou a chave de lembretes atualiza a agenda. **Agenda sincronizada ✓** confirma que o Worker aceitou a configuração. A tela também exibe quando ocorreu a última sincronização. Se estiver sem conexão, o app guarda a alteração e tenta enviá-la quando for aberto novamente ou quando a conexão voltar com o app aberto.
+
+O próximo lembrete é estimado a partir da agenda local, incluindo a extensão do dia anterior quando a janela atravessa a meia-noite. A entrega depende do Cron e da inscrição para push no aparelho.
 
 ### Contrato esperado pelo front-end
 
@@ -120,15 +123,16 @@ O `index.html` contém a configuração do OneSignal e o escopo do service worke
 
 ## Dados e privacidade
 
-- Registros de água, meta, copo, horários, URL do Worker e identificadores do dispositivo ficam no `localStorage` do navegador.
+- Registros de água, meta, copo, horários, URL do Worker e identificadores do dispositivo ficam no `localStorage` do navegador. Ao mudar de dia, o app arquiva os registros e a meta usada naquele dia. A atualização preserva os registros ainda presentes na instalação.
+- As médias incluem os dias com registros entre os últimos 7 ou 30 dias, inclusive hoje.
 - Limpar os dados do navegador ou remover o app instalado apaga esse estado local; ele não é sincronizado entre aparelhos.
 - O backend recebe somente o necessário para a agenda e a entrega do push. Revise a política do OneSignal e a configuração do Worker se o app for compartilhado com outras pessoas.
 
 ## Próximos passos
 
 - Versionar o código do Cloudflare Worker e a configuração de infraestrutura neste repositório, sem expor secrets.
-- Adicionar testes do cálculo de próximos horários, incluindo meia-noite e mudança de dia.
-- Exibir diagnóstico mais detalhado de inscrição OneSignal e última sincronização bem-sucedida.
+- Depois de versionar e validar o Worker em ambiente separado, implementar adiamento de 15 minutos, pausa até amanhã, agendas por dia da semana e regras baseadas no último consumo e na meta. O Cron precisa aplicar essas regras para que funcionem com o app fechado.
+- Validar agendas compartilhadas ou independentes entre aparelhos e preparar o empacotamento Android.
 - Considerar exportação/importação do histórico e backup opcional, com consentimento do usuário.
 - Automatizar a verificação de arquivos estáticos e do manifesto em cada publicação.
 

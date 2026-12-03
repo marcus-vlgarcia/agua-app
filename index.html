@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Água">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <title>Água</title>
 
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -31,7 +31,7 @@
     <button id="settingsBtn" class="icon-btn" aria-label="Configurações">⚙︎</button>
   </header>
 
-  <section class="hero card">
+  <section class="hero card" id="progressCard" aria-label="Progresso de hoje">
     <div class="ring-wrap">
       <svg class="ring" viewBox="0 0 120 120">
         <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
@@ -43,6 +43,7 @@
       <div class="big-number"><span id="totalMl">0</span> <small>ml</small></div>
       <div class="subtle">de <span id="goalMl">2000</span> ml</div>
       <div id="remainingText" class="remaining">Faltam 2 L</div>
+      <div id="lastEntry" class="subtle last-entry">Nenhum registro hoje</div>
     </div>
   </section>
 
@@ -76,16 +77,37 @@
       </div>
 
       <div class="next-card">
-        <span class="subtle">Próximo lembrete</span>
+        <span class="subtle">Próximo lembrete estimado</span>
         <strong id="nextReminder">—</strong>
       </div>
 
       <button id="reminderSettingsBtn" class="secondary-btn">Alterar horários e intervalo</button>
       <button id="notifyBtn" class="primary-btn">Ativar notificações</button>
-      <button id="serverTestBtn" class="secondary-btn spaced">Testar envio pelo servidor</button>
+      <p id="notifyStatus" class="tiny" role="status">Verificando notificações…</p>
+      <p id="serverStatus" class="tiny status-line" role="status">Servidor de lembretes ainda não conectado.</p>
+      <p id="lastSync" class="tiny status-line" hidden></p>
+    </div>
+  </section>
 
-      <p id="notifyStatus" class="tiny">Verificando notificações…</p>
-      <p id="serverStatus" class="tiny status-line">Servidor de lembretes ainda não conectado.</p>
+  <section class="section" aria-labelledby="trendsTitle">
+    <h2 id="trendsTitle">Seu histórico</h2>
+    <div class="card trends-card">
+      <dl class="averages">
+        <div><dt>Média em 7 dias</dt><dd id="average7">—</dd></div>
+        <div><dt>Média em 30 dias</dt><dd id="average30">—</dd></div>
+      </dl>
+      <p class="tiny" id="averageNote">Médias dos dias com registro, incluindo hoje.</p>
+      <p id="streak" class="streak"></p>
+      <h3>Consumo nos últimos 7 dias</h3>
+      <ol id="weekChart" class="week-chart"></ol>
+      <p id="patterns" class="subtle"></p>
+      <div class="month-nav">
+        <button class="icon-btn" type="button" id="previousMonth" aria-label="Mês anterior">‹</button>
+        <h3 id="calendarMonth" aria-live="polite"></h3>
+        <button class="icon-btn" type="button" id="nextMonth" aria-label="Mês seguinte">›</button>
+      </div>
+      <div id="calendar" class="calendar"></div>
+      <p class="tiny">✓ Meta atingida</p>
     </div>
   </section>
 
@@ -114,6 +136,8 @@
     <label>Endereço do Worker
       <input id="backendUrlInput" type="url" inputmode="url" placeholder="https://agua-reminder.seu-subdominio.workers.dev">
     </label>
+    <button type="button" id="serverTestBtn" class="secondary-btn">Testar envio pelo servidor</button>
+    <p id="serverTestStatus" class="tiny" role="status"></p>
   </div>
 
   <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveSettingsBtn" class="primary-btn">Salvar</button></div>
@@ -138,7 +162,7 @@
   <div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancelar</button><button id="saveReminderBtn" class="primary-btn">Salvar</button></div>
 </form></dialog>
 
-<div id="toast" class="toast"></div>
-<script src="./app.js"></script>
+<div id="toast" class="toast" popover="manual" role="status"></div>
+<script src="./app.js?v=2"></script>
 </body>
 </html>
