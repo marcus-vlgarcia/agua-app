@@ -511,3 +511,10 @@ render();
 updateServerStatus();
 if(normalizedBackendUrl()) void syncBackendConfig();
 setInterval(refreshDay,30000);
+
+// Cache the app before push permission is granted, using the same worker as OneSignal.
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./service-worker.js").catch(error=>{
+    console.warn("Não foi possível preparar o Água para uso offline.",error);
+  });
+}

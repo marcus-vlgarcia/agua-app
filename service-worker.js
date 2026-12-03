@@ -1,8 +1,8 @@
 // Água PWA + OneSignal Web Push
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE="agua-v5";
-const ASSETS=["./","./index.html","./style.css?v=2","./app.js?v=2","./manifest.webmanifest","./icon.svg"];
+const CACHE="agua-v6";
+const ASSETS=["./","./index.html","./style.css?v=2","./app.js?v=2.0.1","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
